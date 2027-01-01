@@ -173,10 +173,14 @@
   var MISSION_ORDER = ['goals', 'missionStart', 'missionEnd', 'nextMission', 'branchMissions', 'posting', 'email'];
 
   function parseMission(el) {
-    var m = { el: el, id: X.attr(el, 'id') || '', activeCheck: X.attr(el, 'activeCheck') || '',
-      ignoreSender: X.attr(el, 'shouldIgnoreSenderVerification') || '', goals: [], order: [] };
     var goalsEl = X.child(el, 'goals');
+    var m = { el: el, id: X.attr(el, 'id') || '', activeCheck: X.attr(el, 'activeCheck') || '',
+      ignoreSender: X.attr(el, 'shouldIgnoreSenderVerification') || '', goals: [], order: [],
+      goalsAttr: X.attr(el, 'goals'), nextAttr: X.attr(el, 'next') };
     m.goalsEl = goalsEl;
+    // Saved games store the active mission as <mission next="..." goals="path.xml">,
+    // while mission files use <goals>/<nextMission> child elements.
+    m.format = (goalsEl || X.child(el, 'nextMission')) ? 'file' : ((m.goalsAttr !== null || m.nextAttr !== null) ? 'saveAttr' : 'file');
     if (goalsEl) {
       m.goals = X.children(goalsEl).map(function (g) {
         return { el: g, tag: g.name, type: g.name === 'goal' ? X.attr(g, 'type') || '' : '', attrs: g.attrs };
@@ -195,7 +199,9 @@
       m.end = me ? { el: me, val: X.attr(me, 'val') || '0', name: (X.textOf(me) || '').trim(), format: 'file' } : null;
     }
     var nm = X.child(el, 'nextMission'); m.nextEl = nm;
-    m.next = nm ? { el: nm, isSilent: X.attr(nm, 'IsSilent') || 'false', target: (X.textOf(nm) || '').trim() } : null;
+    if (nm) m.next = { el: nm, isSilent: X.attr(nm, 'IsSilent') || 'false', target: (X.textOf(nm) || '').trim(), format: 'file' };
+    else if (m.nextAttr !== null) m.next = { el: null, isSilent: X.attr(el, 'IsSilent') || 'false', target: m.nextAttr, format: 'attr' };
+    else m.next = null;
     var bm = X.child(el, 'branchMissions'); m.branchesEl = bm;
     m.branches = bm ? X.children(bm, 'branch').map(function (b) { return { el: b, path: (X.textOf(b) || '').trim() }; }) : [];
     var post = X.child(el, 'posting'); m.postingEl = post;
@@ -225,7 +231,7 @@
     }
     // Document order of the canonical tags present.
     X.children(el).forEach(function (c) { if (MISSION_ORDER.indexOf(c.name) >= 0) m.order.push(c.name); });
-    m.ordered = isCanonicalOrder(m.order);
+    m.ordered = m.format === 'saveAttr' ? true : isCanonicalOrder(m.order);
     return m;
   }
 

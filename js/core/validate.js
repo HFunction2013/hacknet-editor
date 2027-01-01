@@ -76,8 +76,14 @@
   function validateMission(mission, doc) {
     var out = [];
     var m = mission;
-    if (!m.ordered) out.push(issue('error', '子元素顺序不符合解析器要求（应为 goals → missionStart → missionEnd → nextMission → branchMissions → posting → email，当前顺序：' + m.order.join(', ') + '）', m.el));
-    if (!m.goalsEl) out.push(issue('error', '缺少 <goals> 元素（必需）', m.el));
+    var saveAttr = m.format === 'saveAttr';
+    if (saveAttr) {
+      if (!m.goalsAttr) out.push(issue('warn', '存档任务缺少 goals 属性（目标文件路径）', m.el));
+      if (!m.nextAttr) out.push(issue('warn', '存档任务缺少 next 属性（后续任务路径，结束可写 NONE）', m.el));
+    } else {
+      if (!m.ordered) out.push(issue('error', '子元素顺序不符合解析器要求（应为 goals → missionStart → missionEnd → nextMission → branchMissions → posting → email，当前顺序：' + m.order.join(', ') + '）', m.el));
+      if (!m.goalsEl) out.push(issue('error', '缺少 <goals> 元素（必需）', m.el));
+    }
     m.goals.forEach(function (g) {
       if (g.tag !== 'goal') { out.push(issue('warn', '<goals> 中出现未知元素 <' + g.tag + '>', g.el)); return; }
       var def = S.findGoalType(g.type);
@@ -97,8 +103,10 @@
       } else if (!S.findMissionFunction(fn.name)) out.push(issue('warn', '未知任务函数 "' + fn.name + '"（可能是游戏内置专用函数）', fn.el));
       if (!toNum(fn.val)) out.push(issue('warn', '任务函数 val 不是整数：' + fn.val, fn.el));
     });
-    if (!m.nextEl) out.push(issue('error', '缺少 <nextMission>（必需，可用 NONE）', m.el));
-    else if (!m.next.target) out.push(issue('warn', '<nextMission> 为空，应写 NONE 或任务路径', m.nextEl));
+    if (!saveAttr) {
+      if (!m.nextEl) out.push(issue('error', '缺少 <nextMission>（必需，可用 NONE）', m.el));
+      else if (!m.next.target) out.push(issue('warn', '<nextMission> 为空，应写 NONE 或任务路径', m.nextEl));
+    }
     if (m.posting && m.posting.requiredRank !== '' && !toNum(m.posting.requiredRank)) out.push(issue('warn', 'posting requiredRank 非数字：' + m.posting.requiredRank, m.postingEl));
     if (!m.emailEl) out.push(issue('error', '缺少 <email> 元素（必需）', m.el));
     else {
