@@ -325,3 +325,45 @@ test('schema: reference database is searchable', () => {
   assert.equal(HN.schema.portInfo(22).programs, 'SSHCrack');
   assert.ok(HN.schema.searchReference('DEC').length >= 0);
 });
+
+/* ---------------------------------------- saved-game mission snapshot -- */
+
+test('model: saved-game missions store goals/next as attributes (saveAttr format)', () => {
+  const doc = HN.xml.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'mini_save.xml'), 'utf8'));
+  const save = HN.model.parseSave(doc);
+  const m = save.mission;
+  assert.equal(m.format, 'saveAttr');
+  assert.equal(m.goalsAttr, 'Content/Missions/Intro.xml');
+  assert.equal(m.goals.length, 0);
+  assert.equal(m.next.format, 'attr');
+  assert.equal(m.next.target, 'SecondMission.xml');
+  assert.equal(m.emailFormat, 'save');
+  assert.equal(m.email.sender, 'Bit');
+  assert.equal(m.end.format, 'save');
+  assert.equal(m.end.name, '');
+  assert.equal(m.ordered, true);
+  assert.equal(save.branchMissions.length, 1);
+  assert.equal(save.branchMissions[0].next.target, 'NONE');
+  const issues = HN.validate.validateMission(m, doc).filter((i) => i.level === 'error');
+  assert.deepEqual(issues, []);
+});
+
+test('graph: saveAttr missions still produce next/branch edges', () => {
+  const doc = HN.xml.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'mini_save.xml'), 'utf8'));
+  const save = HN.model.parseSave(doc);
+  const g = HN.model.buildMissionGraph([{ key: 's1', path: 'SaveMission.xml', mission: save.mission }]);
+  assert.equal(g.edges.length, 1);
+  assert.equal(g.edges[0].kind, 'next');
+  assert.equal(g.edges[0].raw, 'SecondMission.xml');
+  assert.equal(g.edges[0].missing, true);
+});
+
+test('model: missionStart/End/nextMission editing formats', () => {
+  const doc = HN.xml.parse(require('fs').readFileSync(require('path').join(__dirname, 'fixtures', 'mini_mission.xml'), 'utf8'));
+  const m = HN.model.parseMission(doc.root);
+  assert.equal(m.format, 'file');
+  assert.equal(m.next.format, 'file');
+  assert.equal(m.emailFormat, 'file');
+  assert.equal(m.end.format, 'file');
+  assert.equal(m.end.name, 'addRank');
+});
