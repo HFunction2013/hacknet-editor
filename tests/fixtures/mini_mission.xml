@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mission id="miniMission" activeCheck="true" shouldIgnoreSenderVerification="false">
+  <goals>
+    <goal type="getadmin" target="prometheus"/>
+    <goal type="filedownload" target="prometheus" file="readme" path="home/Archive"/>
+    <goal type="fileupload" target="prometheus" file="payload.txt" path="home" destTarget="playerComp" destPath="Drop/Uploads"/>
+  </goals>
+  <missionStart val="0" suppress="true">setFaction:entropy</missionStart>
+  <missionEnd val="1">addRank</missionEnd>
+  <nextMission IsSilent="false">NONE</nextMission>
+  <branchMissions>
+    <branch>Missions/BranchOnly.xml</branch>
+  </branchMissions>
+  <posting title="Prometheus Job" reqs="storyFlag" requiredRank="2">
+    Break into EnTech Prometheus and grab the archive.
+  </posting>
+  <email>
+    <sender>CSEC</sender>
+    <subject>Contract: Prometheus</subject>
+    <body>Hello,
+
+Please retrieve the file and upload it to the drop box.</body>
+    <attachments>
+      <note title="Hint">The admin password is weak.</note>
+      <link comp="prometheus"/>
+      <account comp="prometheus" user="guest" pass="guestpass"/>
+    </attachments>
+  </email>
+</mission>

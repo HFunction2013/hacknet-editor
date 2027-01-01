@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HacknetSave generatedMissionCount="1" Username="tester" Language="en">
+<Flags>startVer:v5.069 storyFlag</Flags>
+<NetworkMap>
+<visible>0 1 2</visible>
+<network>
+<computer name="tester PC" ip="10.0.0.2" type="4" spec="player" id="playerComp">
+<location x="0.2" y="0.5"/><security level="5" traceTime="75" proxyTime="30" portsToCrack="3" adminIP="10.0.0.2"/><admin type="basic" resetPass="false" isSuper="false"/><links>1 2</links>
+<firewall complexity="0" solution="FNZYHO" additionalDelay="0"/>
+<portsOpen>80 25 21 22</portsOpen>
+<users>
+<user name="admin" pass="hunter2" type="0" known="True"/>
+</users>
+<daemons>
+</daemons>
+<filesystem>
+<folder name="/">
+<folder name="home">
+<file name="notes.txt">Use |##LAB##|tag|##RAB##| to write markup &amp; stuff.</file>
+<file name="secret.dec">#DEC_ENC::164371 239073 191701 222675 219031 228141 111533 250005 237251 113355 96957 188057 216458 111533::164371 239073 191701 222675 219031 228141 117881 242333 248731 244985 242333 188057::</file>
+</folder>
+<folder name="log">
+</folder>
+<folder name="bin">
+<file name="SSHCrack.exe">10101010101010101010101010101010101010101010101010</file>
+</folder>
+<folder name="sys">
+<file name="x-server.sys">7297991071101011166610811710149</file>
+<file name="DefaultBootModule.txt">Terminal</file>
+</folder>
+</folder>
+</filesystem>
+</computer>
+<computer name="JMail" ip="74.125.237.119" type="3" spec="mail" id="jmail">
+<location x="0.5" y="0.25"/><security level="3" traceTime="45" proxyTime="-1" portsToCrack="2" adminIP="74.125.237.119"/><admin type="fast" resetPass="true" isSuper="false"/><links>0</links>
+<portsOpen>25 80 22</portsOpen>
+<users>
+<user name="admin" pass="mailpass123" type="1" known="False"/>
+<user name="bob" pass="bobpass" type="2" known="False"/>
+</users>
+<daemons>
+<MailServer name="JMail" color="125,5,6"/>
+</daemons>
+<filesystem>
+<folder name="/">
+<folder name="home">
+</folder>
+<folder name="log">
+</folder>
+<folder name="bin">
+</folder>
+<folder name="sys">
+<file name="DefaultBootModule.txt">JMail</file>
+</folder>
+</folder>
+</filesystem>
+</computer>
+<computer name="EnTech Prometheus" ip="156.151.1.1" type="1" spec="none" id="prometheus" devices="prom_eos">
+<location x="0.8" y="0.7"/><security level="5" traceTime="500" proxyTime="30" portsToCrack="4" adminIP="253.233.98.98"/><admin type="basic" resetPass="false" isSuper="false"/><links>0 1</links>
+<firewall complexity="0" solution="JD5PK3" additionalDelay="0"/>
+<portsOpen>80 22 1433 25 21</portsOpen>
+<users>
+<user name="admin" pass="d88vAnnX" type="0" known="False"/>
+</users>
+<daemons>
+<MissionHubServer groupName="CSEC" serviceName="CSEC Hub" missionFolderPath="Content/Missions/MainHub" themeColor="200,10,10" lineColor="255,80,80" backgroundColor="20,20,20" allowAbandon="false"/>
+<WebServer name="Prometheus Site" url="Web/EnTech/index.html"/>
+</daemons>
+<filesystem>
+<folder name="/">
+<folder name="home">
+<folder name="Archive">
+<file name="readme">A |##QOT##|quoted|##QOT##| line and |##LSB##|brackets|##RSB##|</file>
+</folder>
+</folder>
+<folder name="log">
+</folder>
+<folder name="bin">
+</folder>
+<folder name="sys">
+<file name="x-server.sys">729799107110101116841019710850</file>
+</folder>
+</folder>
+</filesystem>
+</computer>
+<computer name="Prometheus ePhone" ip="10.0.0.99" type="5" spec="none" id="prom_eos" icon="ePhone2">
+<location x="0.9" y="0.4"/><security level="0" traceTime="-1" portsToCrack="2" adminIP="10.0.0.99"/><admin type="none" resetPass="false" isSuper="false"/><links>2</links>
+<portsOpen>22 3659</portsOpen>
+<users>
+<user name="admin" pass="alpine" type="0" known="False"/>
+</users>
+<daemons>
+</daemons>
+<filesystem>
+<folder name="/">
+<folder name="eos">
+<folder name="apps">
+<folder name="baby_gold_adventure">
+<file name="app.pkg">1001111010110010010011101111</file>
+</folder>
+</folder>
+</folder>
+</folder>
+</filesystem>
+</computer>
+</network>
+</NetworkMap>
+<mission next="SecondMission.xml" goals="Content/Missions/Intro.xml" activeCheck="False">
+<email sender="Bit" subject="Hello">First |##LAB##|mail|##RAB##| body</email><endFunc val="-1" name=""/><posting title="UNKNOWN">UNKNOWN</posting></mission>
+<branchMissions>
+<mission next="NONE" goals="Content/Missions/Branch.xml" activeCheck="False">
+<email sender="CSEC" subject="Branch">Branch mail</email><endFunc val="1" name="addFlags:branchFlag"/><posting title="Branch">Branch body</posting></mission>
+</branchMissions>
+<AllFactions current="entropy">
+<EntropyFaction name="Entropy" id="entropy" neededVal="5" playerVal="1" playerHasPassed="False"/>
+<Faction name="lelzSec" id="lelzSec" neededVal="1000" playerVal="0" playerHasPassed="False"/>
+<HubFaction name="CSEC" id="hub" neededVal="10" playerVal="0" playerHasPassed="False"/>
+</AllFactions>
+<other music="Music\Revolve" homeNode="entropy00" homeAssetsNode="entropy01"/>
+</HacknetSave>
